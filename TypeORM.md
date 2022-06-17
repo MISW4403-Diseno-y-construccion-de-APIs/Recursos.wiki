@@ -1,4 +1,4 @@
-# ![](https://i.imgur.com/TxMjTBf.png) <a id="1modelo"></a> Modelo de entidades en la Persistencia con TypeORM.
+# ![](https://i.imgur.com/TxMjTBf.png) <a id="1modelo"></a> Entidades y persistencia con TypeORM.
 
 * [Introducción](#1Intro)
 * [El mapeo de los objetos a las tablas](#11mapeo)
