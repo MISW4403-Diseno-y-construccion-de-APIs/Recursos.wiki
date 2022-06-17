@@ -1,5 +1,5 @@
 Recursos - Curso de diseño y construcción de API
 
-[TypeORM](TypeORM)
+[Entidades y persistencia en Nest.js](TypeORM)
 
 
