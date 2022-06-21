@@ -21,19 +21,19 @@ Para ayudar a los desarrolladores a resolver el problema, existen los Object-rel
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="11mapeo"></a>El mapeo de los objetos a las tablas
 
-En TypeORM se utilizan anotaciones sobre las clases, atributos y métodos para definir la correspondencia entre los objetos y las tablas. Una clase anotada con `@Entity` corresponderá con una tabla. Por defecto, el nombre de la clase será el nombre de la tabla y cada uno de los atributos de tipo básico de la clase corresponderá con una columna de la tabla. La Figura 2 muestra un ejemplo simple donde la clase llamada `Employee` (anotada con `@Entity`) tiene tres atributos simples (`id`, `name`, `salary`) es _mapeada_ a una tabla del mismo nombre que tiene tres columnas. También hay una correspondencia entre los tipos de datos: Los tipos `number` se convierten en `INTEGER` y los tipos `string` se convierten en `VARCHAR`.
+En TypeORM se utilizan anotaciones sobre las clases, atributos y métodos para definir la correspondencia entre los objetos y las tablas. Una clase anotada con `@Entity` corresponderá con una tabla. Por defecto, el nombre de la clase será el nombre de la tabla y cada uno de los atributos de tipo básico de la clase corresponderá con una columna de la tabla. La Figura 2 muestra un ejemplo simple donde la clase llamada `Museum` (anotada con `@Entity`) tiene tres atributos simples (`id`, `name`, `description`,`address`,`city`,`image`) es _mapeada_ a una tabla del mismo nombre que tiene tres columnas. También hay una correspondencia entre los tipos de datos: Los tipos `number` se convierten en `INTEGER` y los tipos `string` se convierten en `VARCHAR`.
 
 |![Figura 2](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/TypescriptEntity-DatabaseTable.png)|
 |  :--:  |
 |Figura 2|
 
-Como se observa en la Figura 3, cada instancia de la clase `Employee` puede convertirse en una fila en la tabla `EMPLOYEE`. Luego, al cambiar los valores de los atributos de los objetos, estos valores se cambiarán también en la fila donde están guardados.
+Como se observa en la Figura 3, cada instancia de la clase `Museum` puede convertirse en una fila en la tabla `MUSEUM`. Luego, al cambiar los valores de los atributos de los objetos, estos valores se cambiarán también en la fila donde están guardados.
 
 |![Figura 3](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/MuseumInstance-DatabaseRow.png)|
 |  :--:  |
 |Figura 3|
 
-> En nuestra convención de nombramiento, al nombre de cada clase del modelo conceptual que se convierte en una entidad se le asigna el mismo nombre. Si la clase en el modelo conceptual era, por ejemplo, `Employee`, en el modelo de entidades tendrá este mismo nombre.
+> En nuestra convención de nombramiento, al nombre de cada clase del modelo conceptual que se convierte en una entidad se le asigna el mismo nombre. Si la clase en el modelo conceptual era, por ejemplo, `Museum`, en el modelo de entidades tendrá este mismo nombre.
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="12anotaciones"></a>Anotaciones básicas para definir las Entidades
 
@@ -46,24 +46,32 @@ En la [Sección de decoradores de TypeORM](https://typeorm.io/decorator-referenc
 |@PrimaryColumn|Sobre un atributo. Especifica la llave o las llaves primarias de la entidad.||
 |@PrimaryGeneratedColumn|Sobre un atributo. Utilizado para generar automáticamente el valor de las llaves primarias.|`strategy` define la estrategia de generación del valor de la llave primaria. Esta estrategia puede ser:<br>`increment`: incrementa el número<br>`identity` (solo para PostgreSQL 10+)<br>`uuid`: genera un string uuid único<br>`rowid` (solo para CockroachDB)|
 
-Veamos el ejemplo en typescript de la entidad <span style="font-family:courier new,courier,monospace">Employee</span>:
+Veamos el ejemplo en typescript de la entidad <span style="font-family:courier new,courier,monospace">Museum</span>:
 
 ```typescript
-import { Entity } from "typeorm"
+import { Artwork } from 'src/artwork/artwork.entity';
+import { Exhibition } from 'src/exhibition/exhibition.entity';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 
 @Entity()
-export class Employee {
-    @PrymaryGeneratedColumn()
+export class Museum {
+    @PrimaryGeneratedColumn()
     id: number;
 
-    @Column({ type: "varchar", length: 200, unique: true })
-    firstName: string;
-
-    @Column({ nullable: true })
-    lastName: string;
+    @Column()
+    name: string;
 
     @Column()
-    salary: number;
+    description: string;
+
+    @Column()
+    address: string;
+
+    @Column()
+    city: string;
+
+    @Column()
+    image: string;
 }
 ```
 
@@ -75,12 +83,12 @@ Como vimos en la sección anterior el concepto de `Entity` en TypeORM permite re
 
 La clase `Repository` es una herramienta de TypeORM para acceder a la base de datos. Tiene servicios para crear objetos persistentes, obtenerlos, borrarlos y  crear queries personalizadas. 
 
-En el siguiente ejemplo se está definiendo una clase `EmployeeRepository` que extiende de `Repository`.
+En el siguiente ejemplo se está definiendo una clase `MuseumRepository` que extiende de `Repository`.
 
 ```typescript
 
-@EntityRepository(Employee)
-export class EmployeeRepository extends Repository<Employee> {
+@EntityRepository(Museum)
+export class MuseumRepository extends Repository<Museum> {
     
 }
 
@@ -96,18 +104,18 @@ La decisión de diseño para la capa de persistencia consiste en tener una insta
 |U|save|El objeto de la entidad que se quiere actualizar.|El objeto actualizado.|
 |D|remove|El objeto de la entidad que se quiere eliminar.|El objeto eliminado.|
 
-Una clase de persistencia puede tener muchos otros métodos adicionales al CRUD, la mayoría de estos pueden estar relacionados con consultas y cálculos sobre la base de datos. Por ejemplo, se puede definir un método que se ocupa de devolver un empleado que coincide con un nombre dado.
+Una clase de persistencia puede tener muchos otros métodos adicionales al CRUD, la mayoría de estos pueden estar relacionados con consultas y cálculos sobre la base de datos. Por ejemplo, se puede definir un método que se ocupa de devolver un museo que coincide con un nombre dado.
 
 ||Método|Parámetros|Retorno|
 |:---:|:---:|:---:|:---:|
-|R|findByName|`firstName`: nombre del empleado que se quiere buscar.<br>`lastName`: apellido del empleado.|Objeto de la entidad correspondiente si la encuentra.|
+|R|findByName|`name`: nombre del museo.|Objeto de la entidad correspondiente si la encuentra.|
 
-Cuya implementación en la clase `EmployeeRepository` se vería de la forma.
+Cuya implementación en la clase `MuseumRepository` se vería de la forma.
 
 ```typescript
 
-    findByName(firstName: string, lastName: string) {
-        return this.findOne({ firstName, lastName });
+    findByName(name: string) {
+        return this.findOne({ name });
     }
 
 ```
