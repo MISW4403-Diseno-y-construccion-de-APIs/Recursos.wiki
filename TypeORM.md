@@ -147,7 +147,7 @@ Cada relación entre las clases debe anotarse de acuerdo con la semántica de la
 
 Podemos utilizar un diagrama de clases con anotaciones (ver Figura 5) para reflejar nuestras decisiones de diseño. En el siguiente diagrama mostramos la relación entre _Museum_ y _Exhibition_. En términos de las entidades, esta relación es bidireccional, es decir, un museo puede tener muchas exhibiciones (_one to many_) y una exhibición se ofrece en un único museo (_many to one_). 
 
-Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. <!-- El extremo `exhibitions` también tiene seleccionada la opción `fectch = FetchType.LAZY` que significa que cuando cargue una compañía, no cargue al mismo tiempo los departamentos sino que lo haga "perezosamente" hasta cuando los necesite. Esto puede tener un impacto importante en el desempeño de la aplicación. -->
+Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. El extremo `museum` también tiene seleccionada la opción `onDelete: 'CASCADE'` que significa que cuando se elimine un museo, se eliminen también todas las exhibiciones relacionadas a este. Esto puede tener un impacto importante en el desempeño de la aplicación.
 
 En el caso del extremo `museum`, la cardinalidad es `ManyToOne`.
 
