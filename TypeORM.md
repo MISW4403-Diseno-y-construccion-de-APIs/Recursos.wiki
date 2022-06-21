@@ -127,7 +127,7 @@ Cuya implementación en la clase `MuseumRepository` se vería de la forma.
 
 Vamos a utilizar el diagrama conceptual de la Figura 5, para explicar cómo con TypeORM se define, desde las clases en Typescript utilizando anotaciones, la correspondencia con las tablas.  
 
-|![Figura 5](https://github.com/Uniandes-isis2603/recursos-isis2603/blob/master/imagesWiki/JPACompany.PNG)|
+|![Figura 5](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/MuseumRelations.png)|
 |  :--:  |
 |Figura 5|
 
