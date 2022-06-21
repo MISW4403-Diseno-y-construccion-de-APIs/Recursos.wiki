@@ -134,16 +134,20 @@ Vamos a utilizar el diagrama conceptual de la Figura 4, para explicar cómo con 
 Cada relación entre las clases debe anotarse de acuerdo con la semántica de la relación. Si tomamos el modelo de clases en la figura anterior, podemos ver que hay dos relaciones:
 
 1.  La entidad `Museum` tiene una relación  con la entidad `Exhibition`:
-    1. Una exhibición se realiza en un único museo (_many to one_)
-    2. Un museo ofrece muchas exhibiciones (_one to many_)
+    1. Un museo ofrece muchas exhibiciones (_one to many_)
+    2. Una exhibición se realiza en un único museo (_many to one_)
 
 2.  La entidad `Museum` tiene una relación con la entidad `Artwork`:
     1. Un museo tiene muchas obras de arte (_one to many_)
     2. Una obra de arte pertenece a un único museo (_many to one_)
 
+3. La entidad `Exhibition` tiene una relación con la entidad `Artwork`:
+    1. Una exhibición tiene muchas obras de arte (_one to many_)
+    2. Una obra de arte pertenece a una exhibición (_many to one_)
+
 Podemos utilizar un diagrama de clases con anotaciones (ver Figura 5) para reflejar nuestras decisiones de diseño. En el siguiente diagrama mostramos la relación entre _Museum_ y _Exhibition_. En términos de las entidades, esta relación es bidireccional, es decir, un museo puede tener muchas exhibiciones (_one to many_) y una exhibición se ofrece en un único museo (_many to one_). 
 
-Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y que está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. <!-- El extremo `exhibitions` también tiene seleccionada la opción `fectch = FetchType.LAZY` que significa que cuando cargue una compañía, no cargue al mismo tiempo los departamentos sino que lo haga "perezosamente" hasta cuando los necesite. Esto puede tener un impacto importante en el desempeño de la aplicación. -->
+Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. <!-- El extremo `exhibitions` también tiene seleccionada la opción `fectch = FetchType.LAZY` que significa que cuando cargue una compañía, no cargue al mismo tiempo los departamentos sino que lo haga "perezosamente" hasta cuando los necesite. Esto puede tener un impacto importante en el desempeño de la aplicación. -->
 
 En el caso del extremo `museum`, la cardinalidad es `ManyToOne`.
 
@@ -153,8 +157,7 @@ En el caso del extremo `museum`, la cardinalidad es `ManyToOne`.
 
 La relación entre `Museum` y `Artwork` se modela de la misma forma que la anterior. 
 
-Ahora veamos la implementación de este modelo en Typescript. Los extremos se convierten en atributos de las clases. Tomemos la clase `Museum`: en el caso del extremo `exhibitions`, este será un atributo de la clase `Exhibition` que tendrá las anotaciones correspondientes de la cardinalidad y de las demás propiedades. Como este atributo es de cardinalidad `OneToMany`, su tipo de dato debe ser una colección, por ejemplo, `Exhibition[]`. 
-
+Ahora veamos la implementación de este modelo en Typescript. Los extremos se convierten en atributos de las clases. Tomemos la clase `Museum`: en el caso del extremo `exhibitions`, este será un atributo de la clase `Exhibition` que tendrá las anotaciones correspondientes de la cardinalidad y de las demás propiedades. Como este atributo es de cardinalidad `OneToMany`, su tipo de dato debe ser una colección, por ejemplo, `Exhibition[]`, de igual manera con el atributo `artworks`.
 
 Veamos el código: 
 
@@ -187,7 +190,7 @@ export class Museum {
 }
 ```
 
-En la clase `Exhibition` debe obligatoriamente definirse el atributo `museum` al que se hace referencia en la anotación `OneToMany`. Podemos ver a continuación el código de la clase `Exhibition` para ver cómo se definió el atributo `museum`: 
+En la clase `Exhibition` debe obligatoriamente definirse el atributo `museum` al que se hace referencia en la anotación `OneToMany`. Podemos ver a continuación el código de la clase `Exhibition` para ver cómo se definió el atributo `museum` y también para ver cómo se define el extremo que relaciona `Exhibition` y `Artwork`, en este caso llamado `artworks`: 
 
 ```typescript
 @Entity()
@@ -211,25 +214,39 @@ export class Exhibition {
 }
 ```
 
-Finalmente, este es el código de la clase `EmployeeEntity`:
+Finalmente, este es el código de la clase `Artwork`:
 
 ```typescript
 @Entity()
-export class Employee {
-    @PrymaryGeneratedColumn()
-    id: number;
+export class Artwork {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column()
-    firstName: string;
+  @Column()
+  name: string;
 
-    @Column()
-    lastName: string;
+  @Column()
+  year: number;
 
-    @Column()
-    salary: number;
+  @Column()
+  description: string;
 
-    @ManyToOne(() => Department, department => department.employees)
-    department: Department;
+  @Column({
+    type: "enum",
+    enum: ARTWORK_TYPE,
+  })
+  type: ARTWORK_TYPE;
+
+  @Column({
+    nullable: true
+  })
+  mainImage: string;
+
+  @ManyToOne(() => Museum, museum => museum.artworks)
+  museum: Museum;
+
+  @ManyToOne(() => Exhibition, exhibition => exhibition.artworks)
+  exhibition: Exhibition;
 }
 ```
 
