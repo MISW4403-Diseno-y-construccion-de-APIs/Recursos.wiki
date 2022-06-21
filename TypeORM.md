@@ -147,7 +147,7 @@ Cada relación entre las clases debe anotarse de acuerdo con la semántica de la
 
 Podemos utilizar un diagrama de clases con anotaciones (ver Figura 5) para reflejar nuestras decisiones de diseño. En el siguiente diagrama mostramos la relación entre _Museum_ y _Exhibition_. En términos de las entidades, esta relación es bidireccional, es decir, un museo puede tener muchas exhibiciones (_one to many_) y una exhibición se ofrece en un único museo (_many to one_). 
 
-Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. El extremo `museum` también tiene seleccionada la opción `onDelete: 'CASCADE'` que significa que cuando se elimine un museo, se eliminen también todas las exhibiciones relacionadas a este. Esto puede tener un impacto importante en el desempeño de la aplicación.
+Note que lo más importante es definir las propiedades del extremo de la relación. En el caso del extremo `exhibitions`, la propiedad de cardinalidad dice `OneToMany` y está mapeada, es decir, el atributo correspondiente al otro lado se llama `museum`. El extremo `museum` también tiene seleccionada la opción `onDelete: 'CASCADE'` que significa que cuando se elimine un museo, se eliminen también todas las exhibiciones relacionadas a este "en cascada". Esto puede tener un impacto importante en el desempeño de la aplicación.
 
 En el caso del extremo `museum`, la cardinalidad es `ManyToOne`.
 
@@ -257,7 +257,7 @@ Sirven para anotar atributos cuyo tipo es una colección de objetos de alguna cl
 
 |Anotación|Descripción|Atributos|
 |:---:|:---:|:---:|
-|@OneToMany|Se aplica sobre un atributo que representa una relación que indica que el objeto fuente, es decir el objeto de la clase que tiene el atributo, tiene una colección (many) de objetos de la clase del destino.|`typeFunctionOrTarget`: indica el nombre del atributo en el destino que representa la relación inversa.<br><br>`options`: Opciones adicionales para la relación, algunas de estas son:<br>`cascade`: permite definir si las operaciones sobre la fuente se propagarán al destino. Por ejemplo si se borra la fuente que se borren los destinos.<br>`eager`: para indica que los destinos se cargan al mismo tiempo con la fuente.<br>`lazy`: indica que los destinos no se cargan sino hasta cuando se necesitan.<br>`onDelete`: Especifica cómo debería comportarse la llave foránea del objeto referenciado, cuando se borra.
+|@OneToMany|Se aplica sobre un atributo que representa una relación que indica que el objeto fuente, es decir el objeto de la clase que tiene el atributo, tiene una colección (many) de objetos de la clase del destino.|`typeFunctionOrTarget`: indica el nombre del atributo en el destino que representa la relación inversa.<br><br>`options`: Opciones adicionales para la relación, algunas de estas son:<br>`cascade`: permite definir si las operaciones sobre la fuente se propagarán al destino. Por ejemplo si se borra la fuente que se borren los destinos.<br>`eager`: para indica que los destinos se cargan al mismo tiempo con la fuente.<br>`onDelete`: Especifica cómo debería comportarse la llave foránea del objeto referenciado, cuando se borra.
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="22toone"></a> Relaciones OneToOne y ManyToOne
 
@@ -266,4 +266,4 @@ Sirven para anotar atributos cuyo tipo es una clase anotada con `@Entity`.
 Una relación `OneToOne` en Typescript es cuando el objeto origen tiene un atributo que hace referencia a otro objeto destino. Las relaciones en Typescript y TypeORM son unidireccionales, es decir, si un objeto origen hace referencia a un objeto destino no existe ninguna garantía de que el objeto destino también tenga una relación hacia el objeto origen, a menos que la relación inversa sea definida explícitamente. Esto es diferente en una base de datos relacional, en el que las relaciones se definen a través de llaves foráneas y las consultas, en ambos sentidos, se pueden realizar utilizando estas llaves.
 
 ---
-Este libro fue creado para el curso ISIS2603 Desarrollo de Sw en Equipos en la Universidad de los Andes. © Desarrollado por Rubby Casallas con la colaboración de César Forero, Kelly Garcés, Jaime Chavarriaga y José Bocanegra. Universidad de los Andes, Bogotá, Colombia. 2021.
+Este libro fue creado para el curso ISIS4403 Diseño y Construcción de APIs en la Universidad de los Andes. © Desarrollado por Rubby Casallas con la colaboración de César Forero, Kelly Garcés, Jaime Chavarriaga y José Bocanegra. Universidad de los Andes, Bogotá, Colombia. 2021.
