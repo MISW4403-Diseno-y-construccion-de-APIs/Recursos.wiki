@@ -23,9 +23,7 @@ Para ayudar a los desarrolladores a resolver el problema, existen los Object-rel
 
 En TypeORM se utilizan anotaciones sobre las clases, atributos y métodos para definir la correspondencia entre los objetos y las tablas. Una clase anotada con `@Entity` corresponderá con una tabla. Por defecto, el nombre de la clase será el nombre de la tabla y cada uno de los atributos de tipo básico de la clase corresponderá con una columna de la tabla. La Figura 2 muestra un ejemplo simple donde la clase llamada `Employee` (anotada con `@Entity`) tiene tres atributos simples (`id`, `name`, `salary`) es _mapeada_ a una tabla del mismo nombre que tiene tres columnas. También hay una correspondencia entre los tipos de datos: Los tipos `number` se convierten en `INTEGER` y los tipos `string` se convierten en `VARCHAR`.
 
-<!-- Cambiar esta imagen -->
-
-|![Figura 2](https://i.imgur.com/Vr85KOO.png)|
+|![Figura 2](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/TypescriptEntity-DatabaseTable.png)|
 |  :--:  |
 |Figura 2|
 
