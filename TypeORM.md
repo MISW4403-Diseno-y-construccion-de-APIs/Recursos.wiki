@@ -4,7 +4,6 @@
 * [El mapeo de los objetos a las tablas](#11mapeo)
   * [Anotaciones básicas para definir las Entidades](#12anotaciones)
 * [Acceso a la base de datos utilizando TypeORM.](#2acceso)
-  * [Contexto de Persistencia y ciclo de vida de las entidades](#23contexto)
 * [Referencias y material complementario ](#24referencias) 
 * [Relaciones entre las clases](#3relaciones)
   * [Relaciones OneToMany y ManyToMany](#21tomany)
@@ -119,21 +118,6 @@ Cuya implementación en la clase `MuseumRepository` se vería de la forma.
     }
 
 ```
-
-## ![](https://i.imgur.com/SGWYM1c.png) <a id="23contexto"></a>Contexto de Persistencia y ciclo de vida de las entidades
-
-Cuando un objeto de una clase anotada con `Entity` es creado, este está en un estado que no tiene, todavía, ninguna relación con la base de datos. Cuando el objeto es persistido o cuando un objeto es obtenido de la base de datos, queda en un estado manejado (_Managed_) por TypeORM. Cuando estos objetos son removidos o separados de su manejador (_detach_) salen del estado _Managed_ (ver Figura 4).
-
-|![Figura 4](https://i.imgur.com/EGdmMKZ.png)|
-|  :--:  |
-|Figura 4. Imagen tomada de: [ObjectDB](http://www.objectdb.com/java/jpa/persistence/managed)|
-
-El Contexto de Persistencia es el conjunto de todos los objetos (entidades) que se encuentran en el estado manejado por TypeORM (_Managed_ en la figura). Cada _Entity Manager_ tiene su propio contexto de persistencia.
-
-A estos objetos en el contexto de persistencia les ocurre:
-
-1.  Acceso Base de datos: solo hay una representación en memoria para un objeto (_entity_) dado y si se pregunta por ese objeto y ya está en el contexto no se accede de nuevo a la base de datos.
-2.  Actualizaciones automáticas: si se cambia el valor de un atributo en uno de estos objetos, ese valor se cambiará automáticamente en la base de datos (sin necesidad de hacer una actualización explícita. Si los objetos tienen atributos que representan relaciones con otros objetos y estos atributos están anotados con el atributo `cascade: true`, `cascade: ["insert"]` o `cascade: ["update"]`, también se actualizarán esos objetos relacionados.
 
 ## ![](https://i.imgur.com/TeVYj8m.png) <a id="24referencias"></a>Referencias y material complementario 
 
