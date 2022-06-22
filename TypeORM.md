@@ -204,9 +204,7 @@ export class Exhibition {
   @Column()
   description: string;
 
-  @ManyToOne(() => Museum, museum => museum.exhibitions, {
-    onDelete: 'CASCADE'
-  })
+  @ManyToOne(() => Museum, museum => museum.exhibitions)
   museum: Museum;
 
   @OneToMany(() => Artwork, artwork => artwork.exhibition)
