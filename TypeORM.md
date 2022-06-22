@@ -10,19 +10,19 @@
   * [Relaciones OneToOne y ManyToOne](#22toone)
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="1Intro"></a>Introducción
-Los desarrolladores de aplicaciones en lenguajes de programación orientados por objetos (OO), como Typescript, cuyos datos son persistidos en bases de datos relacionales, enfrentan un problema conocido como _impedance mismatch_. Este problema se crea por la no concordancia entre la forma de modelar los datos en OO y en relacional. El desarrollador debe hacer un esfuerzo para "traducir" de un lado para otro. La Figura 1 ilustra el problema. El elemento llamado "Mapping" tiene la responsabilidad de realizar la correspondencia entre los modelos.
+Los desarrolladores de aplicaciones en lenguajes de programación orientados por objetos (OO), como TypeScript, cuyos datos son persistidos en bases de datos relacionales, enfrentan un problema conocido como _impedance mismatch_. Este problema se crea por la no concordancia entre la forma de modelar los datos en OO y en relacional. El desarrollador debe hacer un esfuerzo para "traducir" de un lado para otro. La Figura 1 ilustra el problema. El elemento llamado "Mapping" tiene la responsabilidad de realizar la correspondencia entre los modelos.
 
 |![Figura 1](https://i.imgur.com/2RArRMp.png)|
 |  :--:  |
 |Figura 1. Tomada de https://www.service-architecture.com/articles/object-oriented-databases/impedance_mismatch.html|
 
-Para ayudar a los desarrolladores a resolver el problema, existen los Object-relational mapping (ORM). En el mundo de Typescript, el más popular es TypeORM. TypeORM ofrece servicios para realizar las correspondencias o _Mappings_ entre los objetos y las tablas relacionales y servicios para acceder a la base de datos. Es un conjunto de interfaces independientes de un proveedor específico y existen varias implementaciones como por ejemplo _DataMapper_ y _ActiveRecord_.
+Para ayudar a los desarrolladores a resolver el problema, existen los Object-relational mapping (ORM). En el mundo de TypeScript, el más popular es TypeORM. TypeORM ofrece servicios para realizar las correspondencias o _Mappings_ entre los objetos y las tablas relacionales y servicios para acceder a la base de datos. Es un conjunto de interfaces independientes de un proveedor específico y existen varias implementaciones como por ejemplo _DataMapper_ y _ActiveRecord_.
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="11mapeo"></a>El mapeo de los objetos a las tablas
 
 En TypeORM se utilizan anotaciones sobre las clases, atributos y métodos para definir la correspondencia entre los objetos y las tablas. Una clase anotada con `@Entity` corresponderá con una tabla. Por defecto, el nombre de la clase será el nombre de la tabla y cada uno de los atributos de tipo básico de la clase corresponderá con una columna de la tabla. La Figura 2 muestra un ejemplo simple donde la clase llamada `Museum` (anotada con `@Entity`) tiene tres atributos simples (`id`, `name`, `description`,`address`,`city`,`image`) es _mapeada_ a una tabla del mismo nombre que tiene tres columnas. También hay una correspondencia entre los tipos de datos: Los tipos `number` se convierten en `INTEGER` y los tipos `string` se convierten en `VARCHAR`.
 
-|![Figura 2](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/TypescriptEntity-DatabaseTable.png)|
+|![Figura 2](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/TypeScriptEntity-DatabaseTable.png)|
 |  :--:  |
 |Figura 2|
 
@@ -41,11 +41,11 @@ En la [Sección de decoradores de TypeORM](https://typeorm.io/decorator-referenc
 | Anotación (Decorador) | Descripción | Atributos |
 |:---:|:---:|:---:|
 |@Entity|Sobre una clase. La clase corresponderá con una tabla en la BD relacional.|`name` el nombre de la entidad en los queries. Por defecto es el nombre de la clase.|
-|@Column|Sobre un atributo. Especifica la relación entre un atributo de la clase y una columna de la tabla. Por defecto cada atributo será una columna.|`name` nombre la columna. Por defecto es el mismo nombre del atributo<br><br>`type` tipo de la columna. Por defecto se crea una correspondencia de acuerdo al tipo asignado en Typescript<br><br>`length` para los atributos de tipo string indica la longitud máxima. Por defecto el valor es 255.<br><br>`nullable` indica si el campo de la columna puede ser nulo. Por defecto es `false`<br><br>`default` determina un valor por defecto para la columna<br><br>`unique` indica si el campo de la columna debe ser único o no. Por defecto es `false`|
+|@Column|Sobre un atributo. Especifica la relación entre un atributo de la clase y una columna de la tabla. Por defecto cada atributo será una columna.|`name` nombre la columna. Por defecto es el mismo nombre del atributo<br><br>`type` tipo de la columna. Por defecto se crea una correspondencia de acuerdo al tipo asignado en TypeScript<br><br>`length` para los atributos de tipo string indica la longitud máxima. Por defecto el valor es 255.<br><br>`nullable` indica si el campo de la columna puede ser nulo. Por defecto es `false`<br><br>`default` determina un valor por defecto para la columna<br><br>`unique` indica si el campo de la columna debe ser único o no. Por defecto es `false`|
 |@PrimaryColumn|Sobre un atributo. Especifica la llave o las llaves primarias de la entidad.||
 |@PrimaryGeneratedColumn|Sobre un atributo. Utilizado para generar automáticamente el valor de las llaves primarias.|`strategy` define la estrategia de generación del valor de la llave primaria. Esta estrategia puede ser:<br>`increment`: incrementa el número<br>`identity` (solo para PostgreSQL 10+)<br>`uuid`: genera un string uuid único<br>`rowid` (solo para CockroachDB)|
 
-Veamos el ejemplo en typescript de la entidad <span style="font-family:courier new,courier,monospace">Museum</span>:
+Veamos el ejemplo en TypeScript de la entidad <span style="font-family:courier new,courier,monospace">Museum</span>:
 
 ```typescript
 import { Artwork } from 'src/artwork/artwork.entity';
@@ -125,7 +125,7 @@ Cuya implementación en la clase `MuseumRepository` se vería de la forma.
 
 # ![](https://i.imgur.com/TxMjTBf.png) <a id="3relaciones"></a>Relaciones entre las clases
 
-Vamos a utilizar el diagrama conceptual de la Figura 4, para explicar cómo con TypeORM se define, desde las clases en Typescript utilizando anotaciones, la correspondencia con las tablas.  
+Vamos a utilizar el diagrama conceptual de la Figura 4, para explicar cómo con TypeORM se define, desde las clases en TypeScript utilizando anotaciones, la correspondencia con las tablas.  
 
 |![Figura 4](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/MuseumRelations.png)|
 |  :--:  |
@@ -157,7 +157,7 @@ En el caso del extremo `museum`, la cardinalidad es `ManyToOne`.
 
 La relación entre `Museum` y `Artwork` se modela de la misma forma que la anterior. 
 
-Ahora veamos la implementación de este modelo en Typescript. Los extremos se convierten en atributos de las clases. Tomemos la clase `Museum`: en el caso del extremo `exhibitions`, este será un atributo de la clase `Exhibition` que tendrá las anotaciones correspondientes de la cardinalidad y de las demás propiedades. Como este atributo es de cardinalidad `OneToMany`, su tipo de dato debe ser una colección, por ejemplo, `Exhibition[]`, de igual manera con el atributo `artworks`.
+Ahora veamos la implementación de este modelo en TypeScript. Los extremos se convierten en atributos de las clases. Tomemos la clase `Museum`: en el caso del extremo `exhibitions`, este será un atributo de la clase `Exhibition` que tendrá las anotaciones correspondientes de la cardinalidad y de las demás propiedades. Como este atributo es de cardinalidad `OneToMany`, su tipo de dato debe ser una colección, por ejemplo, `Exhibition[]`, de igual manera con el atributo `artworks`.
 
 Veamos el código: 
 
@@ -263,7 +263,7 @@ Sirven para anotar atributos cuyo tipo es una colección de objetos de alguna cl
 
 Sirven para anotar atributos cuyo tipo es una clase anotada con `@Entity`.
 
-Una relación `OneToOne` en Typescript es cuando el objeto origen tiene un atributo que hace referencia a otro objeto destino. Las relaciones en Typescript y TypeORM son unidireccionales, es decir, si un objeto origen hace referencia a un objeto destino no existe ninguna garantía de que el objeto destino también tenga una relación hacia el objeto origen, a menos que la relación inversa sea definida explícitamente. Esto es diferente en una base de datos relacional, en el que las relaciones se definen a través de llaves foráneas y las consultas, en ambos sentidos, se pueden realizar utilizando estas llaves.
+Una relación `OneToOne` en TypeScript es cuando el objeto origen tiene un atributo que hace referencia a otro objeto destino. Las relaciones en TypeScript y TypeORM son unidireccionales, es decir, si un objeto origen hace referencia a un objeto destino no existe ninguna garantía de que el objeto destino también tenga una relación hacia el objeto origen, a menos que la relación inversa sea definida explícitamente. Esto es diferente en una base de datos relacional, en el que las relaciones se definen a través de llaves foráneas y las consultas, en ambos sentidos, se pueden realizar utilizando estas llaves.
 
 ---
 Este libro fue creado para el curso MISW4403 Diseño y Construcción de APIs en la Universidad de los Andes. © Desarrollado por Rubby Casallas y José Bocanegra con la colaboración de Tony Montes. Universidad de los Andes, Bogotá, Colombia. 2022.
