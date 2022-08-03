@@ -69,11 +69,11 @@ export class MuseumController {
 
 La lógica de la aplicación es responsable de comunicar la capa de controladores (o recursos) con la persistencia. Esta capa es responsable además de verificar reglas de negocio. 
 
-Para ilustrar verificaciones de reglas de negocio en nuestro tomaremos la siguiente:
+Para ilustrar una verificación de reglas de negocio en nuestro ejemplo tomaremos el siguiente caso:
 
 - No se puede actualizar un museo que no exista.
 
-Vamos a explicar esta regla de negocio. Esta se debe validar cuando se actualiza un museo. El siguiente fragmento de código presenta el método en la lógica para crear una compañía. 
+Esta regla se debe validar cuando se actualiza un museo. El siguiente fragmento de código presenta el método en la lógica: 
 
 ```java
 async update(id: string, museumDto: MuseumDto): Promise<MuseumEntity> {
@@ -88,7 +88,7 @@ async update(id: string, museumDto: MuseumDto): Promise<MuseumEntity> {
         museum.image = museumDto.image;
      
         return await this.museumRepository.save(museum);
-    }
+}
 ```
 
 La lógica recibe el id del museo que se quiere actualizar y el objeto `MuseumDto` el cual contiene los nuevos valores del museo. Este es un objeto enviado por el API. Lo primero que debe hacer es llamar a la persistencia para que consulte en la base de datos si existe un museo con ese id. En caso de que no exista significa que la regla de negocio no se está validando y en ese caso se dispara una excepción. En caso de que exista se continúa con la actualización del museo.
