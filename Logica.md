@@ -12,24 +12,20 @@ En la arquitectura de capas que estamos utilizando en nuestros proyectos, la cap
 
 Una de sus responsabilidades es ocuparse de validar reglas de negocio o de invocar servicios de otras aplicaciones. Algunas reglas de negocío, podrían ser, por ejemplo:
 
-1.  Que el `ISBN` de un libro exista en el servicio internacional de ISBN.
-2.  Que la fecha de publicación del libro sea mayor que la fecha de nacimiento del autor.
+1.  Que no se puede eliminar un museo que no exista
+2.  Que no se puede elimnar una obra de arte que no está asociada a un museo. 
 
-En el contexto de Spring, la lógica de la aplicación está implementada mediante _beans_, es decir, clases Java cuyo ciclo de vida es manejado por el contenedor de aplicaciones. En los proyectos del curso, las clases de la lógica estarán anotadas por `@Service` y como convención de nombramiento tendrań el sufijo _Service_, por ejemplo `CompanyService`. 
-
-
+En el contexto de Nest.js, la lógica de la aplicación está implementada mediante una clase TypeScript cuyo ciclo de vida es manejado por el servidor. En los proyectos del curso, las clases de la lógica estarán anotadas por `@Injectable()` y como convención de nombramiento tendrań el sufijo _Service_, por ejemplo `MuseumService`. 
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="12logica"></a>La capa de lógica en nuestros proyectos
 
-La Figura 1 presenta los elementos de la arquitectura de las aplicaciones que estamos desarrollando. La capa de lógica contiene las clases anotadas por `@Service` y son la fachada para el uso de los servicios que ofrece el _Backend_ de la aplicación. En los proyectos que estamos desarrollando el cliente del _Backend_ es un API REST (o las pruebas _junit_). Los objetos que maneja el _Backend_ y que transfiere entre las capas son entidades de persistencia, es decir, clase Java anotadas con `@Entity`.
-
->  El Backend no conoce DTOs ni Json ni ninguna otra representación de los recursos. 
+La Figura 1 presenta los elementos de la arquitectura de las aplicaciones que estamos desarrollando. La capa de lógica contiene las clases del servicio anotadas por `@Injectable()` y son la fachada para el uso de los servicios que ofrece el _Backend_ de la aplicación. En los proyectos que estamos desarrollando el cliente del _Backend_ es un API REST (o las pruebas unitarias). Los objetos que maneja el _Backend_ y que transfiere entre las capas son entidades de persistencia, es decir, clases anotadas con `@Entity`.
 
 |![Figura 1](https://github.com/Uniandes-isis2603/recursos-isis2603/blob/master/imagesWiki/LogicaArq.PNG)|
 |  :---:  |
 |Figura 1|
 
-El  diagrama de clases de la Figura 2 presenta para dos módulos su fachada `AuthorService` y `EditorialService`, y su relación con la capa de persistencia. El diagrama no lo muestra pero, cuando la lógica invoca métodos en la persistencia, lo que viajan son entidades. En este caso `AuthorEntity` y `EditorialEntity`.
+El  diagrama de clases de la Figura 2 presenta para dos módulos su fachada `MuseumService` y `ArtworkService` y su relación con la capa de persistencia. El diagrama no lo muestra pero, cuando la lógica invoca métodos en la persistencia, lo que viajan son entidades. En este caso `MuseumEntity` y `ArtworkEntity`.
 
 |![Figura 2](https://uniandes-isis2603.github.io/recursos-isis2603/imagesWiki/LogicLayer.png)| 
 |  :---:  |
