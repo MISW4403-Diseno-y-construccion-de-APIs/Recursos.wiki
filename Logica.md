@@ -67,78 +67,33 @@ export class MuseumController {
 ```
 # ![](https://i.imgur.com/SGWYM1c.png) <a id="3reglas"></a>Validación de las reglas de negocio
 
-La lógica de la aplicación es responsable de comunicar la capa de controladores (o recursos) con la persistencia. Esta capa no sabe de `DTOs` y solo manipula objetos `Entity`. Esta capa es responsable además de verificar reglas de negocio. 
+La lógica de la aplicación es responsable de comunicar la capa de controladores (o recursos) con la persistencia. Esta capa es responsable además de verificar reglas de negocio. 
 
-Para ilustrar verificaciones de reglas de negocio en nuestro ejemplo hemos definido las siguientes:
+Para ilustrar verificaciones de reglas de negocio en nuestro tomaremos la siguiente:
 
-1.  No puede haber dos compañías con el mismo nombre
-2.  No puede haber dos departamentos de la misma compañía con el mismo nombre
-3.  Un empleado no puede tener un salario superior a 50 millones.
+- No se puede actualizar un museo que no exista.
 
-Vamos a explicar la primera regla de negocio. Esta se debe validar en dos ocasiones: cuando se crea una nueva compañía y cuando se modifica una compañía que ya existe. El siguiente fragmento de código presenta el método en la lógica para crear una compañía. 
-
-La lógica recibe el objeto `CompanyEntity` que se quiere crear. Este es un objeto enviado por el API. Lo primero que debe hacer es llamar a la persistencia para que consulte en la base de datos si ya existe una compañía con el nombre de la que se quiere crear (método `findByName`). Si ya existe, significa que la regla de negocio no se está validando y en ese caso se dispara una excepción. Si no existe se procede con la creación de la nueva compañía a través de la persistencia.
+Vamos a explicar esta regla de negocio. Esta se debe validar cuando se actualiza un museo. El siguiente fragmento de código presenta el método en la lógica para crear una compañía. 
 
 ```java
-@Service
-public class CompanyService {
-
-  @Autowired
-  private CompanyRepository repository;
-  
-  ...
-  @Transactional
-  public CompanyEntity createCompany(CompanyEntity entity) throws IllegalOperationException {
-    List<CompanyEntity> alreadyExist = repository.findByName(entity.getName());
-    if(!alreadyExist.isEmpty()) {
-        throw new IllegalOperationException("Ya existe una compañía con ese nombre");
-    } else {
-        return repository.save(entity);
+async update(id: string, museumDto: MuseumDto): Promise<MuseumEntity> {
+        const museum: MuseumEntity = await this.museumRepository.findOne({where:{id}});
+        if (!museum)
+          throw new BusinessLogicException("The museum with the given id was not found", BusinessError.NOT_FOUND);
+       
+        museum.name = museumDto.name;
+        museum.description = museumDto.description;
+        museum.address = museumDto.address;
+        museum.city = museumDto.city;
+        museum.image = museumDto.image;
+     
+        return await this.museumRepository.save(museum);
     }
-  } 
-...
-}
 ```
 
-La validación de la segunda regla de negocio "No puede haber dos departamentos de la misma compañía con el mismo nombre" se debe hacer al momento de crear un departamento en la lógica del departamento.
-
-En este ejemplo, se decidió en el API REST que para crear un departamento se debe hacer a través de la compañía al que pertenece:
-```java
-POST /companies/123/department
-```
-
-supongamos que el JSON es:
-```json
-{ 
-  "name" : "Relaciones Públicas"
-}
-```
-
-En la lógica `DepartmentService` tenemos el método de creación de un departamento dada una compañía (a partir de su id) donde se debe verificar la regla de negocio. El siguiente fragmento de código presenta el método en la lógica para crear un departamento.  Note que, debido a nuestro diseño del API, la signatura de método `createDepartment`recibe como parámetro el identificador de la compañía y el entity que viene del API como una conversión del DTO que traía el JSON. Luego se llama a un método de la persistencia que busca si para la compañía identificada con companyId ya existe un departamento con el nombre dado. Si ya existe, se dispara la excepción y si no, se invoca la creación del departamento. Antes de crear el departamento, se verifica que la compañía con el id exista. Si no, se lanza la excepción `EntityNotFoundException`.
-
-```java
-@Service
-public class DepartmentService {
-  ...
-  public DepartmentEntity createDepartment(Long companyId, DepartmentEntity entity) throws BusinessLogicException {
-    DepartmentEntity alreadyExist = getDepartmentByName(companyId, entity.getName());
-    if (alreadyExist != null) {
-     throw new IllegalOperationException("Ya existe un departamento con ese nombre en la compañía");
-    } else {
-      Optional<CompanyEntity> company = companyRepository.findById(companyId);
-      if(company.isEmpty()){
-        throw new EntityNotFoundException("No existe una compañía con ese id");
-      }
-      entity.setCompany(company.get());
-      return departementRepository.save(entity);
-    }
-  }
-...
-}
-```
-
+La lógica recibe el id del museo que se quiere actualizar y el objeto `MuseumDto` el cual contiene los nuevos valores del museo. Este es un objeto enviado por el API. Lo primero que debe hacer es llamar a la persistencia para que consulte en la base de datos si existe un museo con ese id. En caso de que no exista significa que la regla de negocio no se está validando y en ese caso se dispara una excepción. En caso de que exista se continúa con la actualización del museo.
 
 ---
-Este libro fue creado para el curso ISIS2603 Desarrollo de Software en Equipos en la Universidad de los Andes. Desarrollado por Rubby Casallas con la colaboración de César Forero, Kelly Garcés, Jaime Chavarriaga y José Bocanegra. Universidad de los Andes, Bogotá, Colombia. 2021.
+Este libro fue creado para el curso MISW4403: Diseño y construcción de APIs. Desarrollado por José Bocanegra. Universidad de los Andes, Bogotá, Colombia. 2022.
 
 
