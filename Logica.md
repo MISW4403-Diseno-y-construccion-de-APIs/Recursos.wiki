@@ -35,40 +35,34 @@ Veamos ahora cómo la lógica se comunica con la persistencia a través de la in
 
 ## ![](https://i.imgur.com/SGWYM1c.png) <a id="2inyeccion"></a>Inyección de Dependencias
 
-La mayoría de las aplicaciones en Java utilizan recursos y servicios, tales como fuentes de datos o servicios web externos. El uso de estos recursos se convierte en algo simple en Spring mediante la inyección de dependencias.
+La mayoría de las aplicaciones en Nest.js utilizan servicios tales como fuentes de datos o servicios web externos. El uso de estos recursos se convierte en algo simple en Nest.js mediante la inyección de dependencias.
 
 La inyección de dependencias permite que un recurso `A` declare una dependencia a un recurso `B` y delega la resolución de la misma al contenedor. El contenedor se ocupa de resolver y entregar una instancia del recurso `B` y se lo "inyecta" al recurso `A`. 
 
 Veamos dos ejemplos: i) el controlador inyectando la lógica y ii) la lógica inyectando la persistencia. 
 
-
-
 ### ![](https://i.imgur.com/SGWYM1c.png) <a id="21inyeccion">Inyección de la persistencia en la lógica
 
-La clase de la lógica de `company` define una variable para acceder a la persistencia de tipo `CompanyRepository`. Utilizamos la anotación `@Autowired` para indicarle al contenedor que en ejecución "inyecte", es decir, haga que la variable apunte a un objeto de una clase que `CompanyRepository`.
+La clase de la lógica de `museum` define una variable para acceder a la persistencia de tipo `Repository<MuseumEntity>`. Utilizamos la anotación `@AInjectRepository(MuseumEntity)` para indicarle al contenedor que en ejecución "inyecte", es decir, haga que la variable apunte a un objeto de una clase `Repository<MuseumRepository>`.
 
 ```java
-@Service
-public class CompanyService {
-
-    @Autowired
-    private CompanyRepository repository;
-  ... 
-}
+@Injectable()
+export class MuseumService {
+    constructor(
+        @InjectRepository(MuseumEntity)
+        private readonly museumRepository: Repository<MuseumEntity>
+    ){}
 ```
 
 ### ![](https://i.imgur.com/SGWYM1c.png) <a id="22inyeccion"> Inyección de la lógica en el API 
 
-En el contexto de nuestro ejemplo tenemos que el API Rest implementado en los controladores, para el ejemplo, `CompanyController`, define una variable cuyo tipo es una interface de la lógica. Utilizamos la anotación `@Autowired` para indicarle al contenedor que en ejecución "inyecte", es decir, haga que la variable apunte a un objeto de una clase que implementa esa interfaz.
+En el contexto de nuestro ejemplo tenemos que el API REST implementado en los controladores, para el ejemplo, `MuseumController`, define una variable cuyo tipo es una interface de la lógica. Utilizamos un parámetro como parte del constructor del controlador para indicarle al contenedor que en ejecución "inyecte", es decir, haga que la variable apunte a un objeto de una clase que implementa esa interfaz.
 
 ```java
-@RestController
-@RequestMapping("/authors")
-public class CompanyController {
-
-    @Autowired
-    private CompanyService companyService;
-    ... 
+@Controller('museums')
+export class MuseumController {
+    constructor(private readonly museumService: MuseumService) {}
+   ...
 }
 ```
 # ![](https://i.imgur.com/SGWYM1c.png) <a id="3reglas"></a>Validación de las reglas de negocio
