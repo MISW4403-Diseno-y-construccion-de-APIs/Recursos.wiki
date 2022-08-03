@@ -27,7 +27,7 @@ La Figura 1 presenta los elementos de la arquitectura de las aplicaciones que es
 
 El  diagrama de clases de la Figura 2 presenta para dos módulos su fachada `MuseumService` y `ArtworkService` y su relación con la capa de persistencia. El diagrama no lo muestra pero, cuando la lógica invoca métodos en la persistencia, lo que viajan son entidades. En este caso `MuseumEntity` y `ArtworkEntity`.
 
-|![Figura 2](https://uniandes-isis2603.github.io/recursos-isis2603/imagesWiki/LogicLayer.png)| 
+|![Figura 2](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/Fachada.png)| 
 |  :---:  |
 |Figura 2|
 
