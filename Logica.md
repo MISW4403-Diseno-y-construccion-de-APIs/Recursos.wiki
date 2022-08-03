@@ -21,7 +21,7 @@ En el contexto de Nest.js, la lógica de la aplicación está implementada media
 
 La Figura 1 presenta los elementos de la arquitectura de las aplicaciones que estamos desarrollando. La capa de lógica contiene las clases del servicio anotadas por `@Injectable()` y son la fachada para el uso de los servicios que ofrece el _Backend_ de la aplicación. En los proyectos que estamos desarrollando el cliente del _Backend_ es un API REST (o las pruebas unitarias). Los objetos que maneja el _Backend_ y que transfiere entre las capas son entidades de persistencia, es decir, clases anotadas con `@Entity`.
 
-|![Figura 1](https://github.com/Uniandes-isis2603/recursos-isis2603/blob/master/imagesWiki/LogicaArq.PNG)|
+|![Figura 1](https://github.com/MISW4403-Diseno-y-construccion-de-APIs/Recursos/blob/main/images/Layers.png)|
 |  :---:  |
 |Figura 1|
 
