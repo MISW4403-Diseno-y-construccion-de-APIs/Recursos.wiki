@@ -13,7 +13,7 @@ En la arquitectura de capas que estamos utilizando en nuestros proyectos, la cap
 Una de sus responsabilidades es ocuparse de validar reglas de negocio o de invocar servicios de otras aplicaciones. Algunas reglas de negocío, podrían ser, por ejemplo:
 
 1.  Que no se puede eliminar un museo que no exista
-2.  Que no se puede elimnar una obra de arte que no está asociada a un museo. 
+2.  Que no se puede eliminar una obra de arte que no está asociada a un museo. 
 
 En el contexto de Nest.js, la lógica de la aplicación está implementada mediante una clase TypeScript cuyo ciclo de vida es manejado por el servidor. En los proyectos del curso, las clases de la lógica estarán anotadas por `@Injectable()` y como convención de nombramiento tendrań el sufijo _Service_, por ejemplo `MuseumService`. 
 
