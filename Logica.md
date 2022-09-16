@@ -76,22 +76,16 @@ Para ilustrar una verificación de reglas de negocio en nuestro ejemplo tomaremo
 Esta regla se debe validar cuando se actualiza un museo. El siguiente fragmento de código presenta el método en la lógica: 
 
 ```java
-async update(id: string, museumDto: MuseumDto): Promise<MuseumEntity> {
-        const museum: MuseumEntity = await this.museumRepository.findOne({where:{id}});
+async update(id: string, museum: MuseumEntity): Promise<MuseumEntity> {
+        const museumEntity: MuseumEntity = await this.museumRepository.findOne({where:{id}});
         if (!museum)
           throw new BusinessLogicException("The museum with the given id was not found", BusinessError.NOT_FOUND);
-       
-        museum.name = museumDto.name;
-        museum.description = museumDto.description;
-        museum.address = museumDto.address;
-        museum.city = museumDto.city;
-        museum.image = museumDto.image;
-     
-        return await this.museumRepository.save(museum);
+            
+        return await this.museumRepository.save({...museumEntity, ...museum});
 }
 ```
 
-La lógica recibe el id del museo que se quiere actualizar y el objeto `MuseumDto` el cual contiene los nuevos valores del museo. Este es un objeto enviado por el API. Lo primero que debe hacer es llamar a la persistencia para que consulte en la base de datos si existe un museo con ese id. En caso de que no exista significa que la regla de negocio no se está validando y en ese caso se dispara una excepción. En caso de que exista se continúa con la actualización del museo.
+La lógica recibe el id del museo que se quiere actualizar y el objeto `Museum` el cual contiene los nuevos valores del museo. Este es un objeto enviado por el API. Lo primero que debe hacer es llamar a la persistencia para que consulte en la base de datos si existe un museo con ese id. En caso de que no exista significa que la regla de negocio no se está validando y en ese caso se dispara una excepción. En caso de que exista se continúa con la actualización del museo.
 
 ---
 Este libro fue creado para el curso MISW4403: Diseño y construcción de APIs. Desarrollado por José Bocanegra. Universidad de los Andes, Bogotá, Colombia. 2022.
