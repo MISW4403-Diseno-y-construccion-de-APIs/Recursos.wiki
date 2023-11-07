@@ -78,7 +78,7 @@ Esta regla se debe validar cuando se actualiza un museo. El siguiente fragmento 
 ```java
 async update(id: string, museum: MuseumEntity): Promise<MuseumEntity> {
         const museumEntity: MuseumEntity = await this.museumRepository.findOne({where:{id}});
-        if (!museum)
+        if (!museumEntity)
           throw new BusinessLogicException("The museum with the given id was not found", BusinessError.NOT_FOUND);
             
         return await this.museumRepository.save({...museumEntity, ...museum});
